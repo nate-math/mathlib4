@@ -326,6 +326,19 @@ def capelliOp [DecidableEq ι] :
           if a r = b 0 then (s : R) • LinearMap.id else 0).comp
           (capelliOp (a ∘ r.succAbove) (b ∘ Fin.succ))
 
+@[simp]
+lemma capelliOp_zero [DecidableEq ι] (a b : Fin 0 → ι) :
+    capelliOp (R := R) (κ := κ) a b = LinearMap.id := by
+  rw [capelliOp]
+
+lemma capelliOp_succ [DecidableEq ι] {s : ℕ} (a b : Fin (s + 1) → ι) :
+    capelliOp (R := R) (κ := κ) a b =
+      ∑ r : Fin (s + 1), ((-1 : R) ^ (r : ℕ)) •
+        ((polarization (a r) (b 0)).toLinearMap +
+          if a r = b 0 then (s : R) • LinearMap.id else 0).comp
+          (capelliOp (a ∘ r.succAbove) (b ∘ Fin.succ)) := by
+  rw [capelliOp]
+
 omit [Fintype κ] in
 private lemma pderiv_fin_prod [DecidableEq ι] [DecidableEq κ] {s : ℕ} (c : ι) (k : κ)
     (a : Fin s → ι) (i : Fin s → κ) :
